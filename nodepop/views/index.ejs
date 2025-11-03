@@ -5,6 +5,7 @@
     <title>
         <%= title %>
     </title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 
 <body>
@@ -12,71 +13,73 @@
         <%= title %>
     </h1>
 
-    <p>
-        Bienvenido, <strong>
-            <%= user || 'Invitado' %>
-        </strong>
-    </p>
+    <div class="container">
+        <p>
+            Bienvenido, <strong>
+                <%= user || 'Invitado' %>
+            </strong>
+        </p>
 
-    <p>
-        <a href="/new">➕ Crear nuevo producto</a> |
-        <a href="/logout">Cerrar sesión</a>
-    </p>
+        <p>
+            <a href="/new">➕ Crear nuevo producto</a> |
+            <a href="/logout">Cerrar sesión</a>
+        </p>
 
-    <hr>
+        <hr>
 
-    <!-- 🔍 Formulario de filtros -->
-    <h3>Filtrar productos</h3>
-    <form method="get" action="/">
-        <label>Nombre:</label>
-        <input type="text" name="name" placeholder="Buscar por nombre">
+        <!-- 🔍 Formulario de filtros -->
+        <h3>Filtrar productos</h3>
+        <form method="get" action="/">
+            <label>Nombre:</label>
+            <input type="text" name="name" placeholder="Buscar por nombre">
 
-        <label>Tag:</label>
-        <input type="text" name="tag" placeholder="Ej: motor, lifestyle">
+            <label>Tag:</label>
+            <input type="text" name="tag" placeholder="Ej: motor, lifestyle">
 
-        <label>Precio mínimo:</label>
-        <input type="number" name="minPrice" step="0.01">
+            <label>Precio mínimo:</label>
+            <input type="number" name="minPrice" step="0.01">
 
-        <label>Precio máximo:</label>
-        <input type="number" name="maxPrice" step="0.01">
+            <label>Precio máximo:</label>
+            <input type="number" name="maxPrice" step="0.01">
 
-        <label>Ordenar por:</label>
-        <select name="sort">
-            <option value="">-- Sin ordenar --</option>
-            <option value="price">Precio ascendente</option>
-            <option value="-price">Precio descendente</option>
-            <option value="name">Nombre (A-Z)</option>
-            <option value="-name">Nombre (Z-A)</option>
-        </select>
+            <label>Ordenar por:</label>
+            <select name="sort">
+                <option value="">-- Sin ordenar --</option>
+                <option value="price">Precio ascendente</option>
+                <option value="-price">Precio descendente</option>
+                <option value="name">Nombre (A-Z)</option>
+                <option value="-name">Nombre (Z-A)</option>
+            </select>
 
-        <button type="submit">Aplicar filtros</button>
-    </form>
+            <button type="submit">Aplicar filtros</button>
+        </form>
 
-    <hr>
+        <hr>
 
-    <h2>Productos disponibles</h2>
+        <h2>Productos disponibles</h2>
 
-    <% if (products.length===0) { %>
-        <p>No hay productos disponibles todavía.</p>
-        <% } else { %>
-            <ul>
-                <% products.forEach(product=> { %>
-                    <li>
-                        <strong>
-                            <%= product.name %>
-                        </strong> —
-                        Propietario: <%= product.owner %> —
-                            Precio: <%= product.price %> € —
-                                Tags: <%= product.tags.join(', ') %>
+        <% if (products.length===0) { %>
+            <p>No hay productos disponibles todavía.</p>
+            <% } else { %>
+                <ul>
+                    <% products.forEach(product=> { %>
+                        <li>
+                            <strong>
+                                <%= product.name %>
+                            </strong> —
+                            Propietario: <%= product.owner %> —
+                                Precio: <%= product.price %> € —
+                                    Tags: <%= product.tags.join(', ') %>
 
-          <% if (product.owner === user) { %>
-            <form action="/delete/<%= product._id %>" method="post" style="display:inline;">
-              <button type="submit">Borrar</button>
-            </form>
-          <% } %>
-        </li>
-      <% }) %>
-    </ul>
-  <% } %>
+            <% if (product.owner === user) { %>
+              <form action="/delete/<%= product._id %>" method="post" style="display:inline;">
+                <button type="submit">Borrar</button>
+              </form>
+            <% } %>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
 </body>
 </html>

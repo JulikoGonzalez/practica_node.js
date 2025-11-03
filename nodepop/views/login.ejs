@@ -3,16 +3,26 @@
 
 <head>
     <title>Login - Nodepop</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 
 <body>
-    <h1>Login en Nodepop</h1>
+    <h1>Nodepop</h1>
 
-    <form action="/login" method="post">
-        <label>Nombre de usuario:</label>
-        <input type="text" name="username" required />
-        <button type="submit">Entrar</button>
-    </form>
+    <div class="container">
+        <h2>Iniciar sesión</h2>
+
+        <form action="/login" method="POST" class="form-login">
+            <label for="username">Nombre de usuario:</label>
+            <input type="text" id="username" name="username" required placeholder="Introduce tu nombre">
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <p style="margin-top: 20px;">
+            <a href="/">⬅️ Volver al inicio</a>
+        </p>
+    </div>
 </body>
 
 </html>

@@ -1,8 +1,166 @@
+/* === Nodepop - Estilos Mejorados === */
+
+/* Fondo y texto base */
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #f5f7fa;
+  color: #333;
+  margin: 0;
+  padding: 0;
 }
 
+/* Título principal */
+h1 {
+  background-color: #0078d7;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Contenedor general */
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin: auto;
+  background: #fff;
+  padding: 20px 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Encabezados secundarios */
+h2,
+h3 {
+  color: #0078d7;
+  border-bottom: 2px solid #0078d7;
+  padding-bottom: 5px;
+  margin-top: 30px;
+}
+
+/* Enlaces */
 a {
-  color: #00B7FF;
+  color: #0078d7;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Listado de productos */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #fdfdfd;
+  margin: 10px 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Botones */
+button {
+  background-color: #ff4c4c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #d63b3b;
+}
+
+/* Formularios de filtro */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  background: #f2f4f8;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+label {
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+input,
+select {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  min-width: 120px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #0078d7;
+}
+
+form button[type="submit"] {
+  background-color: #0078d7;
+  color: white;
+  border: none;
+  padding: 7px 15px;
+  border-radius: 6px;
+}
+
+form button[type="submit"]:hover {
+  background-color: #005fa3;
+}
+
+/* === Formularios de login y nuevo producto === */
+
+.form-login,
+.form-product {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f2f4f8;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.form-login label,
+.form-product label {
+  font-weight: bold;
+}
+
+.form-login input,
+.form-product input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.form-login button,
+.form-product button {
+  background-color: #0078d7;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.form-login button:hover,
+.form-product button:hover {
+  background-color: #005fa3;
 }
