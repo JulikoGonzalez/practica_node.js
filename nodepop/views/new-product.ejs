@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Nuevo producto - Nodepop</title>
+</head>
+
+<body>
+    <h1>Crear nuevo producto</h1>
+
+    <form action="/new" method="post">
+        <label>Nombre:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Precio (€):</label><br>
+        <input type="number" name="price" required><br><br>
+
+        <label>Tags (separados por comas):</label><br>
+        <input type="text" name="tags"><br><br>
+
+        <button type="submit">Guardar producto</button>
+    </form>
+
+    <p><a href="/">Volver al listado</a></p>
+</body>
+
+</html>
